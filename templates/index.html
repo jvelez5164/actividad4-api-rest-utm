@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Laboratorio académico UTM para explorar tres endpoints de una API REST pública.">
+  <title>Laboratorio REST | Explorador Rick and Morty</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container top-inner">
+      <a class="brand" href="/" aria-label="Inicio">UTM<span class="brand-dot">.</span> <span class="brand-sub">Laboratorio de APIs</span></a>
+      <span class="course">Desarrollo de Aplicaciones Web · Actividad 4</span>
+    </div>
+  </header>
+  <main class="container">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">EXPLORACIÓN DE API REST PÚBLICA</p>
+        <h1>Una API, tres recursos,<br><span>muchas consultas.</span></h1>
+        <p class="lead">Consulta personajes, episodios y ubicaciones del universo Rick and Morty. Las búsquedas se envían a Flask y el servidor se comunica con la API pública.</p>
+        <a class="docs-link" href="https://rickandmortyapi.com/documentation" target="_blank" rel="noopener noreferrer">Documentación oficial de la API ↗</a>
+      </div>
+      <div class="intro-pills" aria-label="Características principales">
+        <span>GET /character</span><span>GET /episode</span><span>GET /location</span><span>JSON · HTTP</span>
+      </div>
+    </section>
+    <section class="search-panel" aria-labelledby="search-heading">
+      <div class="section-heading"><h2 id="search-heading">Panel de consulta</h2><span class="chip">Cliente → Servidor → API pública</span></div>
+      <form id="searchForm" action="/" method="get">
+        <div class="fields">
+          <label>Recurso <select name="resource" id="resource"><option value="character">Personajes</option><option value="episode">Episodios</option><option value="location">Ubicaciones</option></select></label>
+          <label>Buscar por nombre <input name="name" id="name" maxlength="80" placeholder="Ej. Rick, Pilot, Earth"></label>
+          <label id="statusWrap">Estado <select id="status" name="status"><option value="all">Todos los estados</option><option value="alive">Vivo</option><option value="dead">Muerto</option><option value="unknown">Desconocido</option></select></label>
+          <label id="speciesWrap">Especie <input id="species" name="species" maxlength="50" placeholder="Ej. Human"></label>
+        </div>
+        <div class="actions"><button type="submit" id="searchBtn">Consultar API <span aria-hidden="true">↗</span></button><button type="button" class="secondary" id="resetBtn">Limpiar filtros</button><span id="loading" class="loading" hidden>Consultando el backend…</span></div>
+      </form>
+    </section>
+    <section class="http-panel" aria-label="Detalles de petición HTTP"><span class="http-method">GET</span><code id="http-url">/api/explore?resource=character&amp;page=1</code><span id="http-status" class="http-status">Sin consultar</span></section>
+    <section aria-live="polite" id="messages"><div class="notice">Selecciona un recurso y pulsa <strong>Consultar API</strong> para obtener información en tiempo real.</div></section>
+    <section class="results" aria-labelledby="results-title">
+      <div class="section-heading"><div><h2 id="results-title">Resultados</h2><p class="subtle" id="summary">Sin consulta realizada.</p></div><span class="eyebrow" id="resourceLabel">PERSONAJES</span></div>
+      <div id="cards" class="cards"></div>
+      <div id="pagination" class="pagination" hidden><button type="button" id="prevBtn" class="secondary">← Anterior</button><span id="pageSummary"></span><button type="button" id="nextBtn" class="secondary">Siguiente →</button></div>
+    </section>
+    <section class="json-panel" aria-labelledby="json-title"><div class="section-heading"><div><h2 id="json-title">Respuesta HTTP / JSON</h2><p class="subtle">Vista de apoyo para capturas y análisis técnico.</p></div><button class="secondary small" type="button" id="copyJson">Copiar JSON</button></div><pre id="rawJson">{ "mensaje": "Ejecuta una consulta para ver la respuesta JSON." }</pre></section>
+    <footer>Proyecto académico · API pública Rick and Morty · <a href="https://rickandmortyapi.com/" target="_blank" rel="noopener noreferrer">Fuente de datos</a><br>El contenido externo se consulta desde el servidor. El proyecto no pertenece a los creadores de la serie.</footer>
+  </main>
+</body>
+</html>
